@@ -316,7 +316,7 @@ ul{margin:0;padding:0;list-style:none}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:132px;transition:.35s var(--ease);
 }
 .logo-cell:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cfe1f6}
-.logo-cell img{max-height:58px;max-width:100%;width:auto;object-fit:contain}
+.logo-cell img{max-height:66px;max-width:100%;width:auto;object-fit:contain}
 .logo-cell figcaption{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center}
 
 /* ----------------------------- 13. Clients ------------------------------ */

@@ -13,7 +13,7 @@ web host / cPanel `public_html` and it works. Blue &amp; white theme matched to 
 | `about.html` | Company profile, philosophy, chairman's message, capability, presence, memberships, FAQ |
 | `products.html` | Full catalogue — 21 systems with category filter + make-wise reference table |
 | `services.html` | Design, supply, installation, testing, AMC, consultancy, turnkey; working methodology; sectors |
-| `projects.html` | Completed projects (prequalification list) and client sectors |
+| `projects.html` | Full 18-client prequalification record with locations and systems delivered |
 | `contact.html` | Contact details, enquiry form, branches, map |
 
 ## 2. Folder structure
@@ -34,8 +34,10 @@ assets/
     js-logo-source.png   the logo lifted from the company profile PDF (watermarked — reference only)
   products/              original high-resolution product images (source files)
     opt/                 web-optimised .webp + .jpg actually used by the pages
-  brands/                Kirloskar, Kanex, Asian Tubes, Tata Pipes, AAAG, GST
-  memberships/           FSAI, BNI, MSME, ISO, AIFSSCB
+  brands/                Honeywell, Kirloskar, Kanex, Lubi, Asian Tubes, Tata Pipes,
+                         Jindal, NewAge, Safex, AAAG, GST
+  clients/               ONGC, Adani, Piramal, Tirex, RBZ Jewellers
+  memberships/           FSAI, BNI, MSME, ISO 9001:2015, AIFSSCB
 ```
 
 **Images:** the pages load `assets/products/opt/*.webp` with a `.jpg` fallback.
@@ -105,37 +107,51 @@ Search for `9664628409` across the HTML files to update the number everywhere.
 
 ## 7. Still to be supplied by the client
 
+### Client logos — 13 of 18 still missing
+Supplied and live: **ONGC, Adani, Piramal School of Leadership, Tirex, RBZ Jewellers.**
+Still needed to complete the wall:
+
+Kusum Polyplast · Chiripal Poly Films · Prerana Chemical · Mahalaxmi Rubtech ·
+Ratnamani Healthcare · Fastrack Dealcomm · Jindal Worldwide · Siemens Energy ·
+Poddar Pigment · Pharmamax Healthcare · TCI Express · Wonder Cement · Om Logistics
+
+Drop each into `assets/clients/<name>.png` (roughly 220px tall, white or transparent
+background) and add one `<figure class="logo-cell">` line to the wall in `index.html`
+and `projects.html`.
+
 ### Photographs missing from the product catalogue
-These two cards currently show a styled "photo to be added" placeholder:
+Two cards show a styled "photo to be added" placeholder:
 
 1. **Wireless fire alarm system** — panel + radio detectors/call points
-2. **Dry powder &amp; water mist system** — skid, nozzles or an installed system
+2. **Dry powder & water mist system** — skid, nozzles or an installed system
 
-Nice to have (currently using images taken from the company profile PDF, which are low resolution):
+Low-resolution (taken from the profile PDF) and worth replacing with real site photos:
+fire pump set, sprinkler heads & flexible droppers, foam system, deluge system.
 
-3. Fire pump set (main / jockey / diesel engine pump) — a real site photo
-4. Sprinkler heads &amp; flexible droppers — a real site photo
-5. Foam extinguishing system
-6. Deluge system (the current image is a schematic, not a photo)
+### Branding & credentials
+3. **Original JS logo file** (PNG/AI/SVG, no watermark) — the header uses a vector
+   recreation because the only available copy is watermarked
+4. **ISO 9001:2015 certificate** scan — so the badge can link to the real document
+5. Site photographs of completed installations
 
-### Branding &amp; credentials
-7. **Original JS logo file** (PNG/AI/SVG, no watermark) — the header currently uses a vector
-   recreation because the only copy available was the watermarked one in the profile PDF
-8. **ISO certificate** image/PDF — so "ISO Certified" can link to the actual certificate
-9. **Tyco / Simplex distributor authorisation letter** — strong proof point for the home page
-10. FSAI, BNI, MSME registration certificates (optional, for a credentials page)
-
-### Client &amp; project material
-11. **Client logos** (Kusum Polyplast, Chiripal Poly Films, Prerana Chemical, Mahalaxmi Rubtech,
-    Ratnamani Healthcare, Fastrack Dellcomm) — the projects page shows initials-based cards
-    until real logos arrive
-12. **Site photographs** of completed installations — panels, pump rooms, hydrant lines
-13. Written permission to name clients publicly, if not already given
-14. Any **awards** received, with photo/certificate, year and awarding body — no awards were
-    found in the material supplied, so no awards section was invented
+### Decisions to confirm
+6. **Dealership claims are now removed site-wide.** Both the "Authorised Tyco Distributor —
+   Gujarat Region" banner *and* the Ansul "Dealer for Gujarat" line were taken down. If the
+   Ansul dealership should stay, say so — it is a genuine selling point.
+7. **Jaydip Suthar was removed** from the contacts. He appeared in the older profile but not
+   the updated one; Amit Bamaniya (+91 70467 13724) was added in his place.
+8. **BNI is still shown** in the credentials wall. The updated profile's "Proud Member Of"
+   page lists only MSME, FSAI, AIFSSCB and ISO — BNI comes from the email signature and the
+   earlier gallery. Confirm whether it should stay.
+9. **Contact-person names are deliberately not published.** The profile lists a contact
+   person per client (Maulik Patel, Amarjit Singh, etc.); publishing third-party staff names
+   on a public site is a privacy risk, so only company and location are shown.
+10. **ONGC, Tirex and RBZ Jewellers have no location or system detail** in any document —
+    they are listed by name only. Send the details and they will match the other rows.
+11. Any **awards**, with photo, year and awarding body — none were found in the material,
+    so no awards section was invented.
 
 ### Optional
-15. Chairman / team photographs for the About page
-16. Office exterior &amp; interior photos
-17. Google Maps exact pin for the Ghatlodiya office (the map currently searches the address)
-18. Social media links (LinkedIn / Facebook / Instagram) for the footer
+12. Chairman / team photographs, office photos
+13. Google Maps exact pin for the Ghatlodia office
+14. Social media links for the footer

@@ -206,6 +206,7 @@
    9. CLIENT MARQUEE + CLIENT CARDS
  * ------------------------------------------------------------------ */
 .marquee--rev .marquee__track{animation-direction:reverse;animation-duration:44s}
+.client-marquee{margin:clamp(28px,3.4vw,44px) 0}
 .client-marquee .marquee__item{
   display:inline-flex;align-items:center;gap:12px;color:var(--navy);font-size:1.02rem;
   padding:14px 24px;border:1px solid var(--line);border-radius:100px;background:#fff;
@@ -419,4 +420,43 @@
   .rotator{height:auto}
   .rotator__item:not(:first-child){display:none}
   .card::after,.prod::after,.flow__step::after,.client__mono::after{display:none}
+}
+
+/* ------------------------------------------------------------------ *
+   20. CLIENT ROLL + CLIENT LOGO WALL
+ * ------------------------------------------------------------------ */
+.logo-wall--clients .logo-cell{min-height:150px;padding:24px 20px}
+.logo-wall--clients .logo-cell img{max-height:76px}
+
+.croll{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);overflow:hidden}
+.croll__list{display:grid;grid-template-columns:repeat(3,1fr)}
+.croll__item{
+  padding:18px 22px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:2px;transition:background .25s;position:relative;
+}
+.croll__item::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--blue),var(--cyan));transform:scaleY(0);transform-origin:top;
+  transition:transform .3s var(--ease);
+}
+.croll__item:hover{background:var(--tint)}
+.croll__item:hover::before{transform:scaleY(1)}
+.croll__item:nth-child(3n){border-right:0}
+.croll__item:nth-last-child(-n+3){border-bottom:0}
+.croll__item b{font-family:var(--head);font-size:.96rem;color:var(--navy);font-weight:700;line-height:1.35}
+.croll__item span{font-size:.8rem;color:var(--muted)}
+
+@media (max-width:900px){
+  .croll__list{grid-template-columns:repeat(2,1fr)}
+  .croll__item:nth-child(3n){border-right:1px solid var(--line)}
+  .croll__item:nth-child(2n){border-right:0}
+  .croll__item:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+  .croll__item:nth-last-child(-n+2){border-bottom:0}
+}
+@media (max-width:560px){
+  .croll__list{grid-template-columns:1fr}
+  .croll__item{border-right:0!important;border-bottom:1px solid var(--line)!important}
+  .croll__item:last-child{border-bottom:0!important}
+  .logo-wall--clients .logo-cell{min-height:120px}
+  .logo-wall--clients .logo-cell img{max-height:56px}
 }
