@@ -1,0 +1,422 @@
+/* ==========================================================================
+   JS FIRE & SYSTEM PRODUCTION — Visual enhancement layer
+   Loaded after style.css. Adds richer motion, domain-specific components
+   and depth. Every decorative animation is disabled for users who ask for
+   reduced motion (bottom of file).
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ *
+   1. AURORA / MESH BACKDROPS
+ * ------------------------------------------------------------------ */
+.hero{isolation:isolate}
+.hero__aurora{
+  position:absolute;inset:-25% -10%;z-index:0;pointer-events:none;opacity:.85;
+  background:
+    radial-gradient(38% 44% at 22% 32%, rgba(22,176,232,.42), transparent 62%),
+    radial-gradient(34% 40% at 78% 24%, rgba(11,99,201,.5),  transparent 64%),
+    radial-gradient(30% 36% at 62% 78%, rgba(95,208,245,.28),transparent 66%);
+  filter:blur(38px);
+  animation:aurora 22s ease-in-out infinite alternate;
+}
+@keyframes aurora{
+  0%  {transform:translate3d(0,0,0) scale(1)}
+  33% {transform:translate3d(3%,-2%,0) scale(1.08)}
+  66% {transform:translate3d(-3%,2%,0) scale(1.04)}
+  100%{transform:translate3d(1%,3%,0) scale(1.1)}
+}
+
+/* floating spark particles ------------------------------------------------ */
+.sparks{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.spark{
+  position:absolute;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#9fe6ff,rgba(22,176,232,0));
+  opacity:0;animation:rise linear infinite;
+}
+@keyframes rise{
+  0%  {opacity:0;transform:translateY(0) scale(.6)}
+  12% {opacity:.9}
+  85% {opacity:.5}
+  100%{opacity:0;transform:translateY(-460px) scale(1.5)}
+}
+.spark:nth-child(1){left:6%; bottom:-10px;animation-duration:15s;animation-delay:0s}
+.spark:nth-child(2){left:18%;bottom:-10px;animation-duration:19s;animation-delay:2.4s;width:4px;height:4px}
+.spark:nth-child(3){left:31%;bottom:-10px;animation-duration:13s;animation-delay:5s}
+.spark:nth-child(4){left:44%;bottom:-10px;animation-duration:21s;animation-delay:1.2s;width:3px;height:3px}
+.spark:nth-child(5){left:57%;bottom:-10px;animation-duration:17s;animation-delay:3.6s}
+.spark:nth-child(6){left:69%;bottom:-10px;animation-duration:14s;animation-delay:6.2s;width:6px;height:6px}
+.spark:nth-child(7){left:81%;bottom:-10px;animation-duration:20s;animation-delay:.8s}
+.spark:nth-child(8){left:92%;bottom:-10px;animation-duration:16s;animation-delay:4.4s;width:4px;height:4px}
+
+/* ------------------------------------------------------------------ *
+   2. ROTATING HEADLINE
+ * ------------------------------------------------------------------ */
+.hero__spec{
+  font-family:var(--head);font-weight:700;color:#cfe4f8;margin:0 0 16px;
+  font-size:clamp(1.02rem,1.6vw,1.28rem);display:flex;flex-wrap:wrap;align-items:baseline;gap:.4em;
+}
+.rotator{
+  display:inline-grid;vertical-align:baseline;overflow:hidden;
+  height:1.35em;align-items:baseline;
+}
+.rotator__item{
+  grid-area:1/1;opacity:0;transform:translateY(60%) rotateX(-40deg);
+  transition:opacity .5s var(--ease),transform .5s var(--ease);
+  background:linear-gradient(100deg,var(--cyan-soft),#9ee6ff 55%,#fff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;
+}
+.rotator__item.is-on{opacity:1;transform:none}
+.rotator__item.is-out{opacity:0;transform:translateY(-60%) rotateX(40deg)}
+
+/* ------------------------------------------------------------------ *
+   3. HERO VISUAL — scan line + tilt
+ * ------------------------------------------------------------------ */
+.hero__card{will-change:transform}
+.hero__card::after{
+  content:"";position:absolute;left:0;right:0;height:26%;top:-30%;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(95,208,245,.28),transparent);
+  animation:scan 5.5s ease-in-out infinite;
+}
+@keyframes scan{0%{top:-30%}55%{top:105%}100%{top:105%}}
+.tilt-wrap{perspective:1400px}
+
+/* ------------------------------------------------------------------ *
+   4. LIVE STATUS TICKER under the hero
+ * ------------------------------------------------------------------ */
+.ticker{
+  position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:rgba(255,255,255,.14);border-radius:var(--radius);overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);
+}
+.ticker__cell{background:rgba(8,38,78,.72);padding:20px 18px;display:flex;gap:13px;align-items:center}
+.ticker__cell i{
+  width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(22,176,232,.24),rgba(11,99,201,.3));color:var(--cyan-soft);
+}
+.ticker__cell i svg{width:21px;height:21px}
+.ticker__cell b{display:block;font-family:var(--head);font-size:1.18rem;color:#fff;line-height:1.15}
+.ticker__cell span{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:#9ec2e6}
+
+/* ------------------------------------------------------------------ *
+   5. CARD SHINE + GRADIENT EDGE
+ * ------------------------------------------------------------------ */
+.card,.prod,.flow__step,.client,.logo-cell{position:relative;isolation:isolate}
+.card::after,.prod::after,.flow__step::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%);
+  transform:translateX(-130%);transition:transform .85s var(--ease);
+}
+.card:hover::after,.prod:hover::after,.flow__step:hover::after{transform:translateX(130%)}
+.card--dark::after{background:linear-gradient(115deg,transparent 30%,rgba(95,208,245,.16) 48%,transparent 62%)}
+
+/* number badge that fills on hover */
+.flow__step{overflow:hidden}
+.flow__step::before{
+  content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(22,176,232,.14),transparent 68%);
+  transform:scale(0);transition:transform .5s var(--ease);
+}
+.flow__step:hover::before{transform:scale(1)}
+
+/* ------------------------------------------------------------------ *
+   6. SECTION DIVIDERS
+ * ------------------------------------------------------------------ */
+.divider{display:block;width:100%;height:auto;margin-bottom:-1px;position:relative;z-index:2}
+.divider--flip{transform:rotate(180deg);margin:-1px 0 0}
+
+/* ------------------------------------------------------------------ *
+   7. PROTECTION BLUEPRINT (building cutaway with hotspots)
+ * ------------------------------------------------------------------ */
+.blueprint{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;padding-bottom:118px;
+  background:linear-gradient(155deg,#04193a,#062043 45%,#0a3f80);
+  border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow-lg);
+}
+.blueprint::before{
+  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:linear-gradient(rgba(95,208,245,.09) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(95,208,245,.09) 1px,transparent 1px);
+  background-size:38px 38px;
+}
+.blueprint__stage{position:relative;z-index:2}
+.blueprint__svg{position:relative;z-index:1;width:100%;height:auto;display:block}
+.hot{
+  position:absolute;z-index:4;width:34px;height:34px;border-radius:50%;cursor:pointer;padding:0;
+  border:2px solid rgba(255,255,255,.85);background:linear-gradient(135deg,var(--blue),var(--cyan));
+  color:#fff;font-family:var(--head);font-weight:800;font-size:.8rem;line-height:1;
+  display:grid;place-items:center;transform:translate(-50%,-50%);
+  box-shadow:0 6px 18px rgba(4,20,44,.5);transition:transform .3s var(--ease),background .3s;
+}
+.hot::after{
+  content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(95,208,245,.75);
+  animation:ping 2.6s cubic-bezier(0,0,.2,1) infinite;
+}
+@keyframes ping{0%{transform:scale(.85);opacity:.9}80%,100%{transform:scale(2.1);opacity:0}}
+.hot:hover,.hot.is-on{transform:translate(-50%,-50%) scale(1.22);background:#fff;color:var(--navy)}
+.hot:nth-child(odd)::after{animation-delay:.8s}
+.hot__panel{
+  position:absolute;z-index:5;left:16px;right:16px;bottom:16px;
+  background:rgba(255,255,255,.97);border-radius:var(--radius);padding:18px 20px;
+  box-shadow:var(--shadow-lg);display:flex;gap:15px;align-items:flex-start;
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:.35s var(--ease);
+}
+.hot__panel.is-on{opacity:1;transform:none;pointer-events:auto}
+.hot__panel i{
+  width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;
+}
+.hot__panel i svg{width:22px;height:22px}
+.hot__panel h4{margin:0 0 4px;font-size:1.02rem;color:var(--navy)}
+.hot__panel p{margin:0;font-size:.88rem;color:var(--body);line-height:1.6}
+.blueprint__hint{
+  position:absolute;top:16px;left:18px;z-index:4;font-family:var(--head);font-size:.7rem;
+  font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7fd4f5;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.blueprint__hint::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2.4s infinite}
+
+/* ------------------------------------------------------------------ *
+   8. FIRE CLASS CARDS
+ * ------------------------------------------------------------------ */
+.fireclass{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.fc{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;
+  text-align:center;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s;
+  position:relative;overflow:hidden;
+}
+.fc:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#cfe1f6}
+.fc__badge{
+  width:52px;height:52px;margin:0 auto 14px;border-radius:14px;display:grid;place-items:center;
+  font-family:var(--head);font-weight:800;font-size:1.35rem;color:#fff;
+  transition:transform .4s var(--ease);
+}
+.fc:hover .fc__badge{transform:rotate(-8deg) scale(1.08)}
+.fc h4{font-size:.95rem;margin-bottom:6px}
+.fc p{margin:0;font-size:.8rem;line-height:1.55}
+.fc small{display:block;margin-top:10px;font-size:.72rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--blue)}
+.fc--a .fc__badge{background:linear-gradient(135deg,#0b63c9,#16b0e8)}
+.fc--b .fc__badge{background:linear-gradient(135deg,#c2410c,#f97316)}
+.fc--c .fc__badge{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+.fc--d .fc__badge{background:linear-gradient(135deg,#4338ca,#6366f1)}
+.fc--k .fc__badge{background:linear-gradient(135deg,#a16207,#eab308)}
+.fc--e .fc__badge{background:linear-gradient(135deg,#334155,#64748b)}
+
+/* ------------------------------------------------------------------ *
+   9. CLIENT MARQUEE + CLIENT CARDS
+ * ------------------------------------------------------------------ */
+.marquee--rev .marquee__track{animation-direction:reverse;animation-duration:44s}
+.client-marquee .marquee__item{
+  display:inline-flex;align-items:center;gap:12px;color:var(--navy);font-size:1.02rem;
+  padding:14px 24px;border:1px solid var(--line);border-radius:100px;background:#fff;
+}
+.client-marquee .marquee__item em{
+  font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font-size:.78rem;font-weight:800;
+}
+.client{overflow:hidden}
+.client::after{
+  content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle,rgba(22,176,232,.12),transparent 70%);
+  transform:scale(0);transition:transform .5s var(--ease);
+}
+.client:hover::after{transform:scale(1)}
+.client__mono{position:relative;overflow:hidden}
+.client__mono::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
+  transform:translateX(-140%);transition:transform .8s var(--ease);
+}
+.client:hover .client__mono::after{transform:translateX(140%)}
+
+/* ------------------------------------------------------------------ *
+   10. IMPACT RINGS
+ * ------------------------------------------------------------------ */
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.2vw,26px)}
+.ring{text-align:center}
+.ring__dial{position:relative;width:132px;height:132px;margin:0 auto 16px}
+.ring__dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring__dial circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring__bg{stroke:rgba(255,255,255,.12)}
+.ring__fg{stroke:url(#ringGrad);stroke-dasharray:352;stroke-dashoffset:352;transition:stroke-dashoffset 1.6s var(--ease)}
+.ring__val{
+  position:absolute;inset:0;display:grid;place-items:center;font-family:var(--head);
+  font-weight:800;font-size:1.75rem;color:#fff;
+}
+.ring h4{font-size:1rem;margin-bottom:4px}
+.ring p{margin:0;font-size:.85rem;color:#9ec2e6}
+
+/* ------------------------------------------------------------------ *
+   11. EMERGENCY / SUPPORT BAND
+ * ------------------------------------------------------------------ */
+.alertband{
+  position:relative;overflow:hidden;border-radius:var(--radius-lg);
+  background:linear-gradient(120deg,#7f1d1d,#b91c1c 45%,#dc2626);
+  color:#fff;padding:clamp(28px,4vw,44px);
+  display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;
+}
+.alertband::before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 22px,transparent 22px 44px);
+  animation:stripes 14s linear infinite;
+}
+@keyframes stripes{to{background-position:88px 0}}
+.alertband > *{position:relative;z-index:2}
+.alertband__l{display:flex;gap:18px;align-items:center;min-width:0}
+.alertband__ico{
+  width:60px;height:60px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.4);
+  animation:siren 1.8s ease-in-out infinite;
+}
+@keyframes siren{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}
+  60%{box-shadow:0 0 0 16px rgba(255,255,255,0)}
+}
+.alertband__ico svg{width:28px;height:28px}
+.alertband h3{color:#fff;margin:0 0 4px;font-size:clamp(1.15rem,2vw,1.5rem)}
+.alertband p{margin:0;color:rgba(255,255,255,.86);font-size:.94rem}
+.btn--white{background:#fff;color:#b91c1c}
+.btn--white:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.28);background:#fff}
+
+/* ------------------------------------------------------------------ *
+   12. TIMELINE WITH DRAWN LINE
+ * ------------------------------------------------------------------ */
+.rail{position:relative;padding-left:44px}
+.rail::before{
+  content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--blue),var(--cyan));
+  transform:scaleY(0);transform-origin:top;transition:transform 1.3s var(--ease);
+}
+.rail.is-in::before{transform:scaleY(1)}
+.rail__item{position:relative;padding-bottom:30px}
+.rail__item:last-child{padding-bottom:0}
+.rail__item::before{
+  content:"";position:absolute;left:-36px;top:5px;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--blue);box-shadow:0 0 0 4px rgba(11,99,201,.14);
+}
+.rail__item h4{font-size:1.02rem;margin-bottom:4px}
+.rail__item p{margin:0;font-size:.92rem}
+
+/* ------------------------------------------------------------------ *
+   13. IMAGE CLIP REVEAL
+ * ------------------------------------------------------------------ */
+.clipin{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s var(--ease)}
+.clipin.is-in{clip-path:inset(0 0 0 0)}
+
+/* ------------------------------------------------------------------ *
+   14. SIDE QUICK-ENQUIRY TAB
+ * ------------------------------------------------------------------ */
+.quicktab{
+  position:fixed;right:0;top:50%;transform:translateY(-50%) translateX(0);z-index:790;
+  writing-mode:vertical-rl;background:linear-gradient(180deg,var(--blue),var(--cyan));color:#fff;
+  padding:18px 11px;border-radius:12px 0 0 12px;font-family:var(--head);font-weight:700;
+  font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:-6px 8px 26px rgba(6,32,67,.28);transition:.3s var(--ease);
+}
+.quicktab:hover{padding-right:16px}
+
+/* ------------------------------------------------------------------ *
+   15. SECTOR / CAPABILITY TILES
+ * ------------------------------------------------------------------ */
+.tile{
+  position:relative;overflow:hidden;border-radius:var(--radius);min-height:190px;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;
+  background:linear-gradient(150deg,#0a3f80,#062043);border:1px solid rgba(255,255,255,.1);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+}
+.tile:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;transition:transform .8s var(--ease),opacity .4s}
+.tile:hover img{transform:scale(1.09);opacity:.55}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,44,.15),rgba(4,20,44,.9))}
+.tile > *{position:relative;z-index:2}
+.tile h4{color:#fff;font-size:1.08rem;margin-bottom:4px}
+.tile p{margin:0;font-size:.85rem;color:#bcd8f2}
+.tile__ico{
+  position:absolute;top:20px;right:20px;z-index:2;width:44px;height:44px;border-radius:12px;
+  display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  color:#9fe6ff;backdrop-filter:blur(6px);
+}
+.tile__ico svg{width:21px;height:21px}
+
+/* ------------------------------------------------------------------ *
+   16. GLASS STAT / BADGE POLISH
+ * ------------------------------------------------------------------ */
+.stat{overflow:hidden;position:relative}
+.stat::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);
+}
+.stat:hover::after{transform:scaleX(1)}
+
+/* underline sweep on section titles */
+.title--mark{position:relative;display:inline-block;padding-bottom:16px}
+.title--mark::after{
+  content:"";position:absolute;left:50%;bottom:0;height:5px;width:0;border-radius:4px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  transform:translateX(-50%);transition:width .9s var(--ease) .25s;
+}
+.reveal.is-in .title--mark::after,.title--mark.is-in::after{width:104px}
+.section--navy .title--mark::after{background:linear-gradient(90deg,var(--cyan),#9fe6ff)}
+
+/* ------------------------------------------------------------------ *
+   17. REVEAL DIRECTIONS
+ * ------------------------------------------------------------------ */
+.reveal--l{opacity:0;transform:translateX(-34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal--r{opacity:0;transform:translateX(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal--z{opacity:0;transform:scale(.93);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal--l.is-in,.reveal--r.is-in,.reveal--z.is-in{opacity:1;transform:none}
+/* Below ~900px the page gutter is narrower than the slide distance, so a
+   sideways start would push the document wider than the viewport. Slide up
+   instead — same effect, no horizontal scrollbar. */
+@media (max-width:900px){
+  .reveal--l,.reveal--r{transform:translateY(26px)}
+}
+
+/* ------------------------------------------------------------------ *
+   18. RESPONSIVE
+ * ------------------------------------------------------------------ */
+@media (max-width:1080px){
+  .fireclass{grid-template-columns:repeat(3,1fr)}
+  .rings{grid-template-columns:repeat(2,1fr)}
+  .ticker{grid-template-columns:repeat(2,1fr)}
+  .quicktab{display:none}
+}
+@media (max-width:760px){
+  .fireclass{grid-template-columns:repeat(2,1fr)}
+  .rings,.ticker{grid-template-columns:1fr}
+  .hero__aurora{filter:blur(28px);opacity:.7}
+  .sparks{display:none}
+  .hero__card::after{display:none}
+  .alertband{flex-direction:column;align-items:flex-start;text-align:left}
+  .alertband .btn{width:100%}
+  .hot{width:28px;height:28px;font-size:.7rem}
+  .blueprint{padding-bottom:172px}
+  .hot__panel{left:10px;right:10px;bottom:10px;padding:14px 15px;gap:11px}
+  .hot__panel i{width:36px;height:36px}
+  .hot__panel i svg{width:18px;height:18px}
+  .hot__panel h4{font-size:.92rem}
+  .hot__panel p{font-size:.82rem}
+  .ring__dial{width:112px;height:112px}
+  .rail{padding-left:34px}
+  .rail::before{left:9px}
+  .rail__item::before{left:-31px;width:12px;height:12px}
+}
+@media (max-width:430px){
+  .fireclass{grid-template-columns:1fr}
+  .blueprint__hint{font-size:.62rem;top:10px;left:12px}
+}
+
+/* ------------------------------------------------------------------ *
+   19. REDUCED MOTION
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion:reduce){
+  .hero__aurora,.spark,.hero__card::after,.alertband::before,.alertband__ico,
+  .hot::after,.blueprint__hint::before,.marquee__track{animation:none!important}
+  .sparks{display:none}
+  .clipin{clip-path:none}
+  .rail::before{transform:scaleY(1)}
+  .rotator__item{opacity:1;transform:none;position:static}
+  .rotator{height:auto}
+  .rotator__item:not(:first-child){display:none}
+  .card::after,.prod::after,.flow__step::after,.client__mono::after{display:none}
+}
